@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" role="img" aria-labelledby="title description">
+  <title id="title">ESP32 GPS logger wiring diagram</title>
+  <desc id="description">Proposed wiring for an ESP32, four-pin I2C display, NEO-6M GPS breakout, and three buttons. Verify module power requirements before connecting.</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #172033; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 17px; fill: #526078; }
+      .heading { font-size: 22px; font-weight: 700; }
+      .label { font-size: 17px; font-weight: 600; }
+      .small { font-size: 15px; fill: #526078; }
+      .pin { font-size: 15px; font-weight: 600; }
+      .box { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+      .esp { fill: #e8eef8; stroke: #49658e; stroke-width: 3; }
+      .pinbox { fill: #fff; stroke: #91a1b9; stroke-width: 1.5; }
+      .sda { fill: none; stroke: #2774c8; stroke-width: 4; }
+      .scl { fill: none; stroke: #8b5cc7; stroke-width: 4; }
+      .uart { fill: none; stroke: #e38227; stroke-width: 4; }
+      .power { fill: none; stroke: #d54b4b; stroke-width: 4; }
+      .ground { fill: none; stroke: #303b4f; stroke-width: 4; }
+      .buttonwire { fill: none; stroke: #24936a; stroke-width: 4; }
+      .dot { stroke: none; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1100" fill="#f5f7fb"/>
+  <text x="64" y="70" class="title">ESP32 GPS Logger — Proposed Wiring</text>
+  <text x="64" y="105" class="subtitle">Use this as a signal map; confirm your exact board and module markings before applying power.</text>
+
+  <!-- Display -->
+  <rect x="70" y="190" width="350" height="310" rx="18" class="box"/>
+  <text x="100" y="232" class="heading">1.3″ I2C display</text>
+  <text x="100" y="259" class="small">4-pin module shown in your photo</text>
+  <rect x="105" y="285" width="280" height="145" rx="8" fill="#10243c" stroke="#394a61" stroke-width="2"/>
+  <rect x="126" y="306" width="238" height="103" rx="3" fill="#173c4a"/>
+  <text x="245" y="351" text-anchor="middle" fill="#b5ecda" font-size="17" font-weight="600">I2C OLED</text>
+  <text x="245" y="378" text-anchor="middle" fill="#b5ecda" font-size="14">controller / resolution TBD</text>
+  <text x="101" y="466" class="small">Check whether the panel is SH1106 or SSD1306.</text>
+  <text x="101" y="488" class="small">VCC → 3V3 only if the display supports 3.3 V.</text>
+  <rect x="420" y="296" width="22" height="168" rx="5" fill="#dbe3ee" stroke="#8292a8" stroke-width="2"/>
+  <circle cx="431" cy="320" r="5" fill="#2774c8"/>
+  <circle cx="431" cy="360" r="5" fill="#8b5cc7"/>
+  <circle cx="431" cy="400" r="5" fill="#d54b4b"/>
+  <circle cx="431" cy="440" r="5" fill="#303b4f"/>
+  <text x="390" y="325" text-anchor="end" class="pin">SDA</text>
+  <text x="390" y="365" text-anchor="end" class="pin">SCL</text>
+  <text x="390" y="405" text-anchor="end" class="pin">VCC</text>
+  <text x="390" y="445" text-anchor="end" class="pin">GND</text>
+
+  <!-- ESP32 -->
+  <rect x="590" y="170" width="420" height="650" rx="24" class="esp"/>
+  <text x="800" y="220" text-anchor="middle" class="heading">ESP32 Dev Board</text>
+  <text x="800" y="247" text-anchor="middle" class="small">GPIO numbers below are the proposed assignments</text>
+  <rect x="707" y="290" width="186" height="260" rx="22" fill="#26364f"/>
+  <rect x="733" y="331" width="134" height="120" rx="8" fill="#4a6486"/>
+  <text x="800" y="382" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">ESP32</text>
+  <text x="800" y="411" text-anchor="middle" fill="#dce8f7" font-size="14">Wi-Fi + BLE</text>
+  <text x="800" y="516" text-anchor="middle" fill="#dce8f7" font-size="13">USB / power</text>
+
+  <!-- ESP32 left pins -->
+  <rect x="563" y="292" width="68" height="34" rx="6" class="pinbox"/>
+  <text x="597" y="314" text-anchor="middle" class="pin">GPIO21</text>
+  <rect x="563" y="344" width="68" height="34" rx="6" class="pinbox"/>
+  <text x="597" y="366" text-anchor="middle" class="pin">GPIO22</text>
+  <rect x="563" y="396" width="68" height="34" rx="6" class="pinbox"/>
+  <text x="597" y="418" text-anchor="middle" class="pin">3V3</text>
+  <rect x="563" y="448" width="68" height="34" rx="6" class="pinbox"/>
+  <text x="597" y="470" text-anchor="middle" class="pin">GND</text>
+  <rect x="563" y="590" width="68" height="34" rx="6" class="pinbox"/>
+  <text x="597" y="612" text-anchor="middle" class="pin">GPIO32</text>
+  <rect x="563" y="642" width="68" height="34" rx="6" class="pinbox"/>
+  <text x="597" y="664" text-anchor="middle" class="pin">GPIO33</text>
+  <rect x="563" y="694" width="68" height="34" rx="6" class="pinbox"/>
+  <text x="597" y="716" text-anchor="middle" class="pin">GPIO25</text>
+
+  <!-- ESP32 right pins -->
+  <rect x="969" y="365" width="72" height="34" rx="6" class="pinbox"/>
+  <text x="1005" y="387" text-anchor="middle" class="pin">GPIO17</text>
+  <rect x="969" y="417" width="72" height="34" rx="6" class="pinbox"/>
+  <text x="1005" y="439" text-anchor="middle" class="pin">GPIO16</text>
+  <rect x="969" y="469" width="72" height="34" rx="6" class="pinbox"/>
+  <text x="1005" y="491" text-anchor="middle" class="pin">GND</text>
+
+  <!-- Display wiring -->
+  <path d="M442 320 H510 V309 H563" class="sda"/>
+  <path d="M442 360 H530 V361 H563" class="scl"/>
+  <path d="M442 400 H548 V413 H563" class="power"/>
+  <path d="M442 440 H535 V465 H563" class="ground"/>
+  <circle cx="442" cy="320" r="5" fill="#2774c8"/>
+  <circle cx="442" cy="360" r="5" fill="#8b5cc7"/>
+  <circle cx="442" cy="400" r="5" fill="#d54b4b"/>
+  <circle cx="442" cy="440" r="5" fill="#303b4f"/>
+
+  <!-- GPS -->
+  <rect x="1165" y="190" width="365" height="335" rx="18" class="box"/>
+  <text x="1195" y="232" class="heading">NEO-6M GPS breakout</text>
+  <text x="1195" y="260" class="small">Use board labels: VCC / RX / TX / GND</text>
+  <rect x="1212" y="293" width="245" height="145" rx="12" fill="#24689a" stroke="#1b4e75" stroke-width="2"/>
+  <rect x="1283" y="322" width="105" height="83" rx="8" fill="#d5dde5" stroke="#a8b3c0" stroke-width="2"/>
+  <text x="1335" y="356" text-anchor="middle" font-size="16" font-weight="700">NEO-6M</text>
+  <text x="1335" y="382" text-anchor="middle" font-size="13">GPS module</text>
+  <text x="1194" y="473" class="small">Power VCC from a source allowed by its breakout.</text>
+  <text x="1194" y="496" class="small">Do not assume 3.3 V or 5 V; verify first.</text>
+  <rect x="1142" y="295" width="22" height="188" rx="5" fill="#dbe3ee" stroke="#8292a8" stroke-width="2"/>
+  <circle cx="1153" cy="318" r="5" fill="#d54b4b"/>
+  <circle cx="1153" cy="366" r="5" fill="#e38227"/>
+  <circle cx="1153" cy="414" r="5" fill="#e38227"/>
+  <circle cx="1153" cy="462" r="5" fill="#303b4f"/>
+  <text x="1175" y="323" class="pin">VCC</text>
+  <text x="1175" y="371" class="pin">RX</text>
+  <text x="1175" y="419" class="pin">TX</text>
+  <text x="1175" y="467" class="pin">GND</text>
+
+  <!-- GPS UART and ground wiring -->
+  <path d="M1041 382 H1090 V366 H1153" class="uart"/>
+  <path d="M1041 434 H1110 V414 H1153" class="uart"/>
+  <path d="M1041 486 H1098 V462 H1153" class="ground"/>
+  <circle cx="1153" cy="366" r="5" fill="#e38227"/>
+  <circle cx="1153" cy="414" r="5" fill="#e38227"/>
+  <circle cx="1153" cy="462" r="5" fill="#303b4f"/>
+  <text x="1067" y="350" class="small">ESP TX → GPS RX</text>
+  <text x="1067" y="438" class="small">GPS TX → ESP RX</text>
+
+  <!-- Buttons -->
+  <rect x="70" y="555" width="430" height="265" rx="18" class="box"/>
+  <text x="100" y="596" class="heading">Push buttons (each to GND)</text>
+  <text x="100" y="626" class="small">Configure each GPIO as INPUT_PULLUP.</text>
+  <text x="100" y="651" class="small">Pressed = LOW; do not connect button to 3V3.</text>
+  <g transform="translate(104 686)">
+    <rect x="0" y="0" width="98" height="54" rx="10" fill="#e8f5ef" stroke="#76b69c" stroke-width="2"/>
+    <text x="49" y="23" text-anchor="middle" class="pin">GPIO32</text>
+    <text x="49" y="43" text-anchor="middle" class="small">to GND</text>
+    <rect x="122" y="0" width="98" height="54" rx="10" fill="#e8f5ef" stroke="#76b69c" stroke-width="2"/>
+    <text x="171" y="23" text-anchor="middle" class="pin">GPIO33</text>
+    <text x="171" y="43" text-anchor="middle" class="small">to GND</text>
+    <rect x="244" y="0" width="98" height="54" rx="10" fill="#e8f5ef" stroke="#76b69c" stroke-width="2"/>
+    <text x="293" y="23" text-anchor="middle" class="pin">GPIO25</text>
+    <text x="293" y="43" text-anchor="middle" class="small">to GND</text>
+  </g>
+  <text x="100" y="786" class="small">GPIO25 button is optional; use GPIO32/33 if you have two.</text>
+
+  <!-- Wiring key and notes -->
+  <rect x="590" y="870" width="940" height="160" rx="18" class="box"/>
+  <text x="620" y="910" class="heading">Connection key</text>
+  <path d="M620 948 H680" class="sda"/><text x="692" y="954" class="small">I2C SDA — GPIO21</text>
+  <path d="M880 948 H940" class="scl"/><text x="952" y="954" class="small">I2C SCL — GPIO22</text>
+  <path d="M1170 948 H1230" class="uart"/><text x="1242" y="954" class="small">GPS UART — GPIO17/16</text>
+  <path d="M620 988 H680" class="power"/><text x="692" y="994" class="small">Display 3V3 (if rated)</text>
+  <path d="M880 988 H940" class="ground"/><text x="952" y="994" class="small">Common GND</text>
+  <path d="M1170 988 H1230" class="buttonwire"/><text x="1242" y="994" class="small">Buttons: GPIO to GND</text>
+
+  <rect x="70" y="870" width="430" height="160" rx="18" fill="#fff7e8" stroke="#e8bb64" stroke-width="2"/>
+  <text x="100" y="910" font-size="19" font-weight="700" fill="#8b5b13">Before powering</text>
+  <text x="100" y="943" class="small">1. Verify display and GPS supply ratings.</text>
+  <text x="100" y="970" class="small">2. ESP32 GPIO logic is 3.3 V; never apply 5 V.</text>
+  <text x="100" y="997" class="small">3. Connect all grounds; check for shorts.</text>
+
+  <text x="64" y="1070" class="small">UART2 proposal: ESP32 GPIO17 (TX) → GPS RX; GPS TX → ESP32 GPIO16 (RX). GPIO21/22 are common I2C defaults.</text>
+</svg>
